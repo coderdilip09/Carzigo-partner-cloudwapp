@@ -1,7 +1,7 @@
 class AppConstants {
   AppConstants._();
 
-  static const String androidPackageId = 'com.cw.carzigopartner';
+  static const String androidPackageId = 'com.cwt.carzigopartner';
 
   /// App Store numeric ID. Fill after the partner app is published.
   static const String appStoreId = '';

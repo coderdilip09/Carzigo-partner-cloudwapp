@@ -51,17 +51,17 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDQnCG1SVy_4eYT28s5oHtftu6LKLAmHmU',
-    appId: '1:585836666621:android:1dcf4ca1cd5685fc1ba894',
+    appId: '1:585836666621:android:db27781f045c51891ba894',
     messagingSenderId: '585836666621',
     projectId: 'carzigo-partner',
     storageBucket: 'carzigo-partner.firebasestorage.app',
   );
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyBZzfHONOtm09dqV5gZkFmjvNfSuThfOro',
-    appId: '1:585836666621:ios:1bcb9bcc37518e931ba894',
+    appId: '1:585836666621:ios:86b5380e8f8eaf721ba894',
     messagingSenderId: '585836666621',
     projectId: 'carzigo-partner',
     storageBucket: 'carzigo-partner.firebasestorage.app',
-    iosBundleId: 'com.cw.carzigopartner',
+    iosBundleId: 'com.cwt.carzigopartner',
   );
 }
