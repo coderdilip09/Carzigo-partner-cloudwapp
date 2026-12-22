@@ -1,3 +1,4 @@
+import 'package:carzigo_partner/common_widgets/app_ios_keyboard_done.dart';
 import 'package:carzigo_partner/theme/app_colors.dart';
 import 'package:carzigo_partner/utils/app_assets.dart';
 import 'package:carzigo_partner/utils/app_strings.dart';
@@ -99,13 +100,7 @@ class _AppPhoneFieldState extends State<AppPhoneField> {
         ),
       );
     }
-    return Text(
-      _country.flagEmoji,
-      style: TextStyle(
-        fontSize: 16,
-        height: 1,
-      ),
-    );
+    return Text(_country.flagEmoji, style: TextStyle(fontSize: 16, height: 1));
   }
 
   @override
@@ -183,43 +178,45 @@ class _AppPhoneFieldState extends State<AppPhoneField> {
             ),
           Expanded(
             child: Center(
-              child: TextField(
-                controller: widget.controller,
-                onChanged: widget.readOnly ? null : widget.onChanged,
-                readOnly: widget.readOnly,
-                enableInteractiveSelection: !widget.readOnly,
-                onTapOutside: (_) =>
-                    FocusManager.instance.primaryFocus?.unfocus(),
-                keyboardType: TextInputType.phone,
-                maxLength: _maxLength,
-                inputFormatters: [
-                  FilteringTextInputFormatter.digitsOnly,
-                  LengthLimitingTextInputFormatter(_maxLength),
-                ],
-                style: AppTextStyles.style(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: _textColor,
-                  height: 1.2,
-                ),
-                decoration: InputDecoration(
-                  counterText: '',
-                  hintText: AppStrings.enterPhoneNumber.tr(),
-                  hintStyle: AppTextStyles.style(
-                    color: AppColors.textFieldHint,
+              child: AppNumberKeyboardDone(
+                child: TextField(
+                  controller: widget.controller,
+                  onChanged: widget.readOnly ? null : widget.onChanged,
+                  readOnly: widget.readOnly,
+                  enableInteractiveSelection: !widget.readOnly,
+                  onTapOutside: (_) =>
+                      FocusManager.instance.primaryFocus?.unfocus(),
+                  keyboardType: TextInputType.phone,
+                  maxLength: _maxLength,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(_maxLength),
+                  ],
+                  style: AppTextStyles.style(
                     fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: _textColor,
                     height: 1.2,
                   ),
-                  filled: true,
-                  fillColor: _fillColor,
-                  border: InputBorder.none,
-                  enabledBorder: InputBorder.none,
-                  focusedBorder: InputBorder.none,
-                  disabledBorder: InputBorder.none,
-                  isDense: true,
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 4,
-                    vertical: 0,
+                  decoration: InputDecoration(
+                    counterText: '',
+                    hintText: AppStrings.enterPhoneNumber.tr(),
+                    hintStyle: AppTextStyles.style(
+                      color: AppColors.textFieldHint,
+                      fontSize: 14,
+                      height: 1.2,
+                    ),
+                    filled: true,
+                    fillColor: _fillColor,
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    disabledBorder: InputBorder.none,
+                    isDense: true,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 4,
+                      vertical: 0,
+                    ),
                   ),
                 ),
               ),

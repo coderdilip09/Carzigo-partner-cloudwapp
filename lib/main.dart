@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:carzigo_partner/common_widgets/app_ios_keyboard_done.dart';
 import 'package:carzigo_partner/screens/splash/splash_screen.dart';
 import 'package:carzigo_partner/services/firebase_service/firebase_service.dart';
 import 'package:carzigo_partner/services/navigation_service/navigation_service.dart';
@@ -60,6 +61,9 @@ class MainApp extends StatelessWidget {
             ],
             supportedLocales: context.supportedLocales,
             locale: context.locale,
+            builder: (context, child) => AppIosNumberKeyboardHost(
+              child: child ?? const SizedBox.shrink(),
+            ),
             home: const SplashScreen(),
           ),
         );

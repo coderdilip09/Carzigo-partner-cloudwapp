@@ -1,6 +1,7 @@
 import 'package:carzigo_partner/common_widgets/app_back_header.dart';
 import 'package:carzigo_partner/common_widgets/app_icon.dart';
 import 'package:carzigo_partner/common_widgets/app_image_view.dart';
+import 'package:carzigo_partner/common_widgets/app_ios_keyboard_done.dart';
 import 'package:carzigo_partner/common_widgets/app_solid_button.dart';
 import 'package:carzigo_partner/screens/auth/otp_verify/otp_verify_provider.dart';
 import 'package:carzigo_partner/theme/app_colors.dart';
@@ -142,49 +143,51 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                               final cellWidth =
                                   (constraints.maxWidth - spacing * 5) / 6;
                               final hasError = provider.otpError != null;
-                              return MaterialPinField(
-                                length: 6,
-                                onChanged: provider.setOtp,
-                                onTapOutside: (_) => FocusManager
-                                    .instance
-                                    .primaryFocus
-                                    ?.unfocus(),
-                                theme: MaterialPinTheme(
-                                  shape: MaterialPinShape.outlined,
-                                  cellSize: Size(cellWidth, 48),
-                                  spacing: spacing,
-                                  borderRadius: BorderRadius.circular(10),
-                                  fillColor: const Color(0xFFF3F3F3),
-                                  focusedFillColor: const Color(0xFFF3F3F3),
-                                  filledFillColor: const Color(0xFFF3F3F3),
-                                  followingFillColor: const Color(0xFFF3F3F3),
-                                  completeFillColor: const Color(0xFFF3F3F3),
-                                  borderColor: hasError
-                                      ? AppColors.destructive
-                                      : AppColors.border,
-                                  focusedBorderColor: hasError
-                                      ? AppColors.destructive
-                                      : AppColors.primary,
-                                  filledBorderColor: hasError
-                                      ? AppColors.destructive
-                                      : AppColors.primary,
-                                  followingBorderColor: hasError
-                                      ? AppColors.destructive
-                                      : AppColors.border,
-                                  completeBorderColor: hasError
-                                      ? AppColors.destructive
-                                      : AppColors.primary,
-                                  errorColor: AppColors.destructive,
-                                  errorBorderColor: AppColors.destructive,
-                                  cursorColor: AppColors.primary,
-                                  hintCharacter: '-',
-                                  hintStyle: AppTextStyles.style(
-                                    fontSize: 18,
-                                    color: AppColors.textHint,
-                                  ),
-                                  textStyle: AppTextStyles.style(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w600,
+                              return AppNumberKeyboardDone(
+                                child: MaterialPinField(
+                                  length: 6,
+                                  onChanged: provider.setOtp,
+                                  onTapOutside: (_) => FocusManager
+                                      .instance
+                                      .primaryFocus
+                                      ?.unfocus(),
+                                  theme: MaterialPinTheme(
+                                    shape: MaterialPinShape.outlined,
+                                    cellSize: Size(cellWidth, 48),
+                                    spacing: spacing,
+                                    borderRadius: BorderRadius.circular(10),
+                                    fillColor: const Color(0xFFF3F3F3),
+                                    focusedFillColor: const Color(0xFFF3F3F3),
+                                    filledFillColor: const Color(0xFFF3F3F3),
+                                    followingFillColor: const Color(0xFFF3F3F3),
+                                    completeFillColor: const Color(0xFFF3F3F3),
+                                    borderColor: hasError
+                                        ? AppColors.destructive
+                                        : AppColors.border,
+                                    focusedBorderColor: hasError
+                                        ? AppColors.destructive
+                                        : AppColors.primary,
+                                    filledBorderColor: hasError
+                                        ? AppColors.destructive
+                                        : AppColors.primary,
+                                    followingBorderColor: hasError
+                                        ? AppColors.destructive
+                                        : AppColors.border,
+                                    completeBorderColor: hasError
+                                        ? AppColors.destructive
+                                        : AppColors.primary,
+                                    errorColor: AppColors.destructive,
+                                    errorBorderColor: AppColors.destructive,
+                                    cursorColor: AppColors.primary,
+                                    hintCharacter: '-',
+                                    hintStyle: AppTextStyles.style(
+                                      fontSize: 18,
+                                      color: AppColors.textHint,
+                                    ),
+                                    textStyle: AppTextStyles.style(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w600,
+                                    ),
                                   ),
                                 ),
                               );

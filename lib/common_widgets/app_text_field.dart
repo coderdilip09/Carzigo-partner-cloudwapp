@@ -1,3 +1,4 @@
+import 'package:carzigo_partner/common_widgets/app_ios_keyboard_done.dart';
 import 'package:carzigo_partner/common_widgets/app_icon.dart';
 import 'package:carzigo_partner/theme/app_colors.dart';
 import 'package:carzigo_partner/utils/app_text_styles.dart';
@@ -50,6 +51,10 @@ class AppTextField extends StatelessWidget {
   final int? maxLength;
   final TextInputAction? textInputAction;
 
+  bool get _isNumberKeyboard =>
+      keyboardType?.index == TextInputType.number.index ||
+      keyboardType?.index == TextInputType.phone.index;
+
   @override
   Widget build(BuildContext context) {
     final border = OutlineInputBorder(
@@ -73,60 +78,72 @@ class AppTextField extends StatelessWidget {
       );
     }
 
-    return TextFormField(
-      controller: controller,
-      keyboardType: keyboardType,
-      textCapitalization: textCapitalization,
-      obscureText: obscureText,
-      readOnly: readOnly,
-      onTap: onTap,
-      onChanged: onChanged,
-      validator: validator,
-      autovalidateMode: autovalidateMode,
-      inputFormatters: inputFormatters,
-      maxLength: maxLength,
-      textInputAction: textInputAction,
-      onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
-      style: AppTextStyles.style(
-        fontSize: 14,
-        fontWeight: FontWeight.w500,
-        color: AppColors.black,
-      ),
-      decoration: InputDecoration(
-        hintText: hint,
-        filled: true,
-        fillColor: AppColors.white,
-        counterText: '',
-        hintStyle: AppTextStyles.style(
+    return AppNumberKeyboardDone(
+      enabled: _isNumberKeyboard,
+      child: TextFormField(
+        controller: controller,
+        keyboardType: keyboardType,
+        textCapitalization: textCapitalization,
+        obscureText: obscureText,
+        readOnly: readOnly,
+        onTap: onTap,
+        onChanged: onChanged,
+        validator: validator,
+        autovalidateMode: autovalidateMode,
+        inputFormatters: inputFormatters,
+        maxLength: maxLength,
+        textInputAction: textInputAction,
+        onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+        style: AppTextStyles.style(
           fontSize: 14,
           fontWeight: FontWeight.w500,
-          color: hintColor ?? AppColors.textFieldHint,
+          color: AppColors.black,
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        prefixIconConstraints: prefix != null
-            ? const BoxConstraints(minWidth: 0, minHeight: 48)
-            : const BoxConstraints(minWidth: 48, minHeight: 48),
-        suffixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 48),
-        prefixIcon: prefixIcon,
-        suffixIcon: suffix,
-        border: border,
-        enabledBorder: border,
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(
-            color: borderColor ?? AppColors.textFieldBorder,
-            width: 1.5,
+        decoration: InputDecoration(
+          hintText: hint,
+          filled: true,
+          fillColor: AppColors.white,
+          counterText: '',
+          hintStyle: AppTextStyles.style(
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
+            color: hintColor ?? AppColors.textFieldHint,
           ),
-        ),
-        errorBorder: errorBorder,
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.destructive, width: 1.5),
-        ),
-        errorMaxLines: errorMaxLines,
-        errorStyle: AppTextStyles.style(
-          fontSize: 12,
-          color: AppColors.destructive,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 16,
+          ),
+          prefixIconConstraints: prefix != null
+              ? const BoxConstraints(minWidth: 0, minHeight: 48)
+              : const BoxConstraints(minWidth: 48, minHeight: 48),
+          suffixIconConstraints: const BoxConstraints(
+            minWidth: 0,
+            minHeight: 48,
+          ),
+          prefixIcon: prefixIcon,
+          suffixIcon: suffix,
+          border: border,
+          enabledBorder: border,
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(
+              color: borderColor ?? AppColors.textFieldBorder,
+              width: 1.5,
+            ),
+          ),
+          errorBorder: errorBorder,
+          focusedErrorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(
+              color: AppColors.destructive,
+              width: 1.5,
+            ),
+          ),
+          errorMaxLines: errorMaxLines,
+          errorStyle: AppTextStyles.style(
+            fontSize: 12,
+            color: AppColors.destructive,
+          ),
         ),
       ),
     );
