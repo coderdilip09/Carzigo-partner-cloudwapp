@@ -1,0 +1,5 @@
+# Copy to key.properties and fill in. Never commit key.properties or android/key/*.jks
+storePassword=
+keyPassword=
+keyAlias=carzigo-partner
+storeFile=../key/carzigo-partner-upload.jks

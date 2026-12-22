@@ -1,6 +1,8 @@
 class AppConstants {
   AppConstants._();
 
+  static const int otpValidSeconds = 5 * 60;
+
   static const String androidPackageId = 'com.cwt.carzigopartner';
 
   /// App Store numeric ID. Fill after the partner app is published.

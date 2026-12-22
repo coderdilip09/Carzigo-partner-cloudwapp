@@ -5,6 +5,7 @@ import 'package:carzigo_partner/common_widgets/app_solid_button.dart';
 import 'package:carzigo_partner/screens/auth/otp_verify/otp_verify_provider.dart';
 import 'package:carzigo_partner/theme/app_colors.dart';
 import 'package:carzigo_partner/utils/app_assets.dart';
+import 'package:carzigo_partner/utils/app_constants.dart';
 import 'package:carzigo_partner/utils/app_strings.dart';
 import 'package:carzigo_partner/utils/app_text_styles.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -18,7 +19,7 @@ class OtpVerifyScreen extends StatefulWidget {
     required this.phone,
     this.countryCode = '+91',
     this.resendAfterSeconds = 45,
-    this.expiresInSeconds = 600,
+    this.expiresInSeconds = AppConstants.otpValidSeconds,
     this.isChangeNumber = false,
   });
 

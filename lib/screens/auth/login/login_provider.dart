@@ -2,6 +2,7 @@ import 'package:carzigo_partner/screens/auth/otp_verify/otp_verify_screen.dart';
 import 'package:carzigo_partner/screens/kyc/kyc_status.dart';
 import 'package:carzigo_partner/services/api_service/api.dart';
 import 'package:carzigo_partner/services/navigation_service/navigation_service.dart';
+import 'package:carzigo_partner/utils/app_constants.dart';
 import 'package:carzigo_partner/utils/app_strings.dart';
 import 'package:carzigo_partner/utils/app_toast.dart';
 import 'package:carzigo_partner/utils/base_provider.dart';
@@ -92,7 +93,7 @@ class LoginProvider extends BaseProvider {
         phone: phone.trim(),
         countryCode: formattedCountryCode,
         resendAfterSeconds: res.data?.resendAfterSeconds ?? 45,
-        expiresInSeconds: res.data?.expiresInSeconds ?? 600,
+        expiresInSeconds: res.data?.expiresInSeconds ?? AppConstants.otpValidSeconds,
       ),
     );
   }

@@ -5,6 +5,7 @@ import 'package:carzigo_partner/services/auth_route_service/auth_route_service.d
 import 'package:carzigo_partner/services/firebase_service/firebase_service.dart';
 import 'package:carzigo_partner/services/navigation_service/navigation_service.dart';
 import 'package:carzigo_partner/services/prefs_service/prefs_service.dart';
+import 'package:carzigo_partner/utils/app_constants.dart';
 import 'package:carzigo_partner/utils/app_strings.dart';
 import 'package:carzigo_partner/utils/app_toast.dart';
 import 'package:carzigo_partner/utils/base_provider.dart';
@@ -16,7 +17,7 @@ class OtpVerifyProvider extends BaseProvider {
     required this.phone,
     required this.countryCode,
     this.resendAfterSeconds = 45,
-    this.expiresInSeconds = 600,
+    this.expiresInSeconds = AppConstants.otpValidSeconds,
     this.isChangeNumber = false,
   })  : resendSecondsLeft = resendAfterSeconds,
         expiresSecondsLeft = expiresInSeconds,
@@ -32,7 +33,7 @@ class OtpVerifyProvider extends BaseProvider {
   bool isLoading = false;
   int resendSecondsLeft;
   int expiresSecondsLeft;
-  /// Static OTP validity from API (e.g. 600 → "10:00"); does not count down.
+  /// Static OTP validity from API (e.g. 300 → 5 minutes); countdown uses expiresSecondsLeft.
   int expiresInTotalSeconds;
   Timer? _timer;
 
@@ -90,7 +91,10 @@ class OtpVerifyProvider extends BaseProvider {
   String get formattedExpiresTime => _formatMmSs(expiresSecondsLeft);
 
   /// Static "OTP valid for" banner value from API (does not tick).
-  String get formattedValidForTime => _formatMmSs(expiresInTotalSeconds);
+  String get formattedValidForTime {
+    final mins = expiresInTotalSeconds ~/ 60;
+    return mins > 0 ? '$mins' : '1';
+  }
 
   String _formatMmSs(int totalSeconds) {
     final m = (totalSeconds ~/ 60).toString().padLeft(2, '0');
